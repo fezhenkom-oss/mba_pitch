@@ -1,0 +1,220 @@
+/* TripleTen Design System — Colors & Type
+   Extracted from the Main Web Library Figma file.
+   Two-layer color system:
+     1. Foundation palette  (full tonal system — used for primitives like buttons/bubbles/inputs)
+     2. Semantic Website tokens (used when assembling pages — always prefer these)
+*/
+
+/* ————— FONTS ————— */
+/* Brand uses Suisse Int'l (body/UI), Gramatika (display headings), Suisse Int'l Mono (code),
+   Caveat (occasional handwritten accent).
+   Suisse & Gramatika are paid foundry fonts. Google Fonts substitutes are loaded in each HTML file.
+   If you have the real licensed files, drop them in /fonts and remove the @import block. */
+
+/* Status (all primary faces licensed & embedded from /fonts):
+     Gramatika     → regular + bold  (display — H1–H3, accents)
+     Suisse Int'l  → full family 200–900, italic + roman (body/UI)
+     Suisse Mono   → STILL SUBSTITUTED with JetBrains Mono — not yet provided
+     Caveat        → Caveat (real Google Font — exact match)
+*/
+
+/* ————— Brand display face: Gramatika ————— */
+@font-face {
+  font-family: "Gramatika";
+  src: url("fonts/GramatikaRegular.woff") format("woff"),
+       url("fonts/Gramatika_Regular.otf") format("opentype");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Gramatika";
+  src: url("fonts/GramatikaBold.woff") format("woff"),
+       url("fonts/Gramatika_Bold.otf") format("opentype");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+
+/* ————— Brand body/UI face: Suisse Int'l (full family) ————— */
+@font-face { font-family: "Suisse Int'l"; src: url("fonts/SuisseIntl-UltraLight.otf") format("opentype");      font-weight: 200; font-style: normal; font-display: swap; }
+@font-face { font-family: "Suisse Int'l"; src: url("fonts/SuisseIntl-UltraLightItalic.otf") format("opentype"); font-weight: 200; font-style: italic; font-display: swap; }
+@font-face { font-family: "Suisse Int'l"; src: url("fonts/SuisseIntl-Thin.otf") format("opentype");             font-weight: 250; font-style: normal; font-display: swap; }
+@font-face { font-family: "Suisse Int'l"; src: url("fonts/SuisseIntl-ThinItalic.otf") format("opentype");       font-weight: 250; font-style: italic; font-display: swap; }
+@font-face { font-family: "Suisse Int'l"; src: url("fonts/SuisseIntl-Light.otf") format("opentype");            font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "Suisse Int'l"; src: url("fonts/SuisseIntl-LightItalic.otf") format("opentype");      font-weight: 300; font-style: italic; font-display: swap; }
+@font-face { font-family: "Suisse Int'l"; src: url("fonts/SuisseIntl-Book.otf") format("opentype");             font-weight: 350; font-style: normal; font-display: swap; }
+@font-face { font-family: "Suisse Int'l"; src: url("fonts/SuisseIntl-BookItalic.otf") format("opentype");       font-weight: 350; font-style: italic; font-display: swap; }
+@font-face { font-family: "Suisse Int'l"; src: url("fonts/SuisseIntl-Regular.otf") format("opentype");          font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Suisse Int'l"; src: url("fonts/SuisseIntl-RegularItalic.otf") format("opentype");    font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Suisse Int'l"; src: url("fonts/SuisseIntl-Medium.otf") format("opentype");           font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Suisse Int'l"; src: url("fonts/SuisseIntl-MediumItalic.otf") format("opentype");     font-weight: 500; font-style: italic; font-display: swap; }
+@font-face { font-family: "Suisse Int'l"; src: url("fonts/SuisseIntl-SemiBold.otf") format("opentype");         font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Suisse Int'l"; src: url("fonts/SuisseIntl-SemiBoldItalic.otf") format("opentype");   font-weight: 600; font-style: italic; font-display: swap; }
+@font-face { font-family: "Suisse Int'l"; src: url("fonts/SuisseIntl-Bold.otf") format("opentype");             font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Suisse Int'l"; src: url("fonts/SuisseIntl-BoldItalic.otf") format("opentype");       font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Suisse Int'l"; src: url("fonts/SuisseIntl-Black.otf") format("opentype");            font-weight: 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Suisse Int'l"; src: url("fonts/SuisseIntl-BlackItalic.otf") format("opentype");      font-weight: 900; font-style: italic; font-display: swap; }
+
+:root {
+  /* Foundation — neutrals */
+  --fnd-black-100:  rgb(0, 0, 0);        /* pure black, stroke */
+  --fnd-black-90:   rgb(26, 26, 26);     /* primary text on light */
+  --fnd-black-80:   rgb(42, 42, 42);     /* dark-mode secondary bg */
+  --fnd-black-50-a: rgba(26, 26, 26, 0.5);
+  --fnd-black-40-a: rgba(26, 26, 26, 0.4); /* tertiary text on light / dark disabled */
+  --fnd-black-20:   rgb(217, 217, 217);  /* tertiary fill */
+  --fnd-black-10:   rgb(227, 225, 222); /* secondary bg, divider */
+  --fnd-black-10-a: rgba(0, 0, 0, 0.08); /* disabled bg / shadow */
+
+  --fnd-white-100:  rgb(255, 255, 255);
+  --fnd-white-50-a: rgba(255, 255, 255, 0.5);
+  --fnd-white-40-a: rgba(255, 255, 255, 0.4);
+  --fnd-white-10-a: rgba(255, 255, 255, 0.15);
+
+  /* Foundation — brand beige (the signature "canvas") */
+  --fnd-beige-100:  rgb(242, 241, 238);  /* Main light background */
+  --fnd-beige-200:  rgb(227, 225, 221);
+
+  /* Foundation — Red / Orange (primary accent family) */
+  --fnd-red-pale:   rgb(255, 204, 201);
+  --fnd-red-light:  rgb(243, 156, 148);
+  --fnd-red-normal: rgb(233, 110, 58);
+  --fnd-red-dark:   rgb(186, 70, 40);
+
+  --fnd-orange-pale:   rgb(255, 214, 197);
+  --fnd-orange-light:  rgb(255, 151, 107);
+  --fnd-orange-normal: rgb(240, 132, 88);
+  --fnd-orange-dark:   rgb(206, 144, 122);
+
+  /* Foundation — Yellow */
+  --fnd-yellow-pale:  rgb(255, 230, 179);
+  --fnd-yellow-light: rgb(255, 208, 120);
+  --fnd-yellow-normal:rgb(240, 175, 90);
+  --fnd-yellow-dark:  rgb(170, 120, 30);
+
+  /* Foundation — Green (secondary accent, used heavily) */
+  --fnd-green-pale:   rgb(184, 233, 200);
+  --fnd-green-light:  rgb(108, 201, 137);
+  --fnd-green-normal: rgb(58, 166, 94);
+  --fnd-green-dark:   rgb(40, 120, 70);
+
+  /* Foundation — Blue */
+  --fnd-blue-pale:    rgb(200, 222, 252);
+  --fnd-blue-light:   rgb(135, 190, 250);
+  --fnd-blue-normal:  rgb(56, 140, 235);
+  --fnd-blue-dark:    rgb(0, 32, 64);
+
+  /* Foundation — Purple */
+  --fnd-purple-pale:   rgb(228, 217, 252);
+  --fnd-purple-light:  rgb(191, 164, 255);
+  --fnd-purple-normal: rgb(162, 122, 255);
+  --fnd-purple-dark:   rgb(151, 71, 255);
+
+  /* ————— SEMANTIC (2 · Website Tokens) ————— */
+  /* Light mode — use these to compose pages */
+  --bg-main:          var(--fnd-white-100);
+  --bg-secondary:     var(--fnd-beige-100);   /* the "canvas" beige */
+  --bg-tertiary:      var(--fnd-beige-200);
+  --bg-dark:          var(--fnd-black-90);
+
+  --text-primary:     var(--fnd-black-90);
+  --text-secondary:   var(--fnd-black-50-a);
+  --text-tertiary:    var(--fnd-black-40-a);
+  --text-on-dark:     var(--fnd-white-100);
+
+  --highlight-red:    var(--fnd-red-normal);
+  --highlight-orange: var(--fnd-orange-light);
+  --highlight-yellow: var(--fnd-yellow-light);
+  --highlight-green:  var(--fnd-green-normal);
+  --highlight-blue:   var(--fnd-blue-light);
+  --highlight-purple: var(--fnd-purple-normal);
+
+  /* Pale/light blush fills for cards, tags, inline highlights */
+  --blush-red:    var(--fnd-red-pale);
+  --blush-orange: var(--fnd-orange-pale);
+  --blush-yellow: var(--fnd-yellow-pale);
+  --blush-green:  var(--fnd-green-pale);
+  --blush-blue:   var(--fnd-blue-pale);
+  --blush-purple: var(--fnd-purple-pale);
+
+  --line:         rgba(26, 26, 26, 0.1);   /* dividers */
+  --line-strong:  rgba(26, 26, 26, 0.2);
+  --disabled-bg:  rgba(0, 0, 0, 0.08);
+
+  /* ————— RADII ————— */
+  --radius-4:   4px;   /* small cards inside other cards */
+  --radius-8:   8px;   /* all generic cards */
+  --radius-12:  12px;  /* big block backgrounds, buttons, inputs */
+  --radius-24:  24px;  /* big section containers */
+  --radius-40:  40px;  /* full section backgrounds (desktop only) */
+  --radius-pill: 999px;
+
+  /* ————— SHADOWS ————— */
+  --shadow-s: 0 1px 3px 0 rgba(0,0,0,0.15), 0 0 0.5px 0 rgba(0,0,0,0.30);
+  --shadow-m: 0 1px 3px 0 rgba(0,0,0,0.08), 0 3px 8px 0 rgba(0,0,0,0.08), 0 0 0.5px 0 rgba(0,0,0,0.16);
+  --shadow-l: 0 1px 3px 0 rgba(0,0,0,0.08), 0 5px 12px 0 rgba(0,0,0,0.12), 0 0 0.5px 0 rgba(0,0,0,0.16);
+
+  /* ————— SPACING ————— */
+  --s-2: 2px;
+  --s-4: 4px;
+  --s-8: 8px;
+  --s-12: 12px;
+  --s-16: 16px;
+  --s-20: 20px;
+  --s-24: 24px;
+  --s-32: 32px;
+  --s-40: 40px;
+  --s-56: 56px;
+  --s-72: 72px;
+  --s-120: 120px;
+
+  /* ————— TYPE FAMILIES ————— */
+  --font-display: "Gramatika", "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-sans:    "Suisse Int'l", "Inter", system-ui, sans-serif;
+  --font-mono:    "JetBrains Mono", "Suisse Int'l Mono", ui-monospace, monospace;
+  --font-hand:    "Caveat", cursive;
+
+  /* ————— SEMANTIC TYPE ————— */
+  /* Main text styles — Desktop+Tablet (Figma: "Main Text Styles") */
+  --h1-size: 72px;  --h1-lh: 68px;  --h1-weight: 700; --h1-font: var(--font-display);
+  --h2-size: 64px;  --h2-lh: 60px;  --h2-weight: 700; --h2-font: var(--font-display);
+  --h3-size: 48px;  --h3-lh: 48px;  --h3-weight: 700; --h3-font: var(--font-display);
+  --h4-size: 40px;  --h4-lh: 42px;  --h4-weight: 500; --h4-font: var(--font-sans);
+  --lead-size: 24px; --lead-lh: 28px; --lead-weight: 400; --lead-font: var(--font-sans);
+  --body-size: 16px; --body-lh: 20px; --body-weight: 400; --body-font: var(--font-sans);
+  --caption-size: 14px; --caption-lh: 18px; --caption-weight: 400;
+
+  /* UI text styles — Medium (for buttons/tabs/bubbles) */
+  --ui-med-16: 500 16px/20px var(--font-sans);
+  --ui-med-14: 500 14px/18px var(--font-sans);
+  --ui-med-12: 500 12px/16px var(--font-sans);
+  --ui-reg-16: 400 16px/20px var(--font-sans);
+  --ui-reg-14: 400 14px/18px var(--font-sans);
+  --ui-reg-12: 400 12px/16px var(--font-sans);
+}
+
+/* ————— BASE ELEMENTS ————— */
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+body {
+  font: var(--body-weight) var(--body-size)/var(--body-lh) var(--body-font);
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+  margin: 0;
+}
+h1, h2, h3, h4 { margin: 0; color: var(--text-primary); text-wrap: pretty; letter-spacing: -0.02em; }
+h1 { font: var(--h1-weight) var(--h1-size)/var(--h1-lh) var(--h1-font); }
+h2 { font: var(--h2-weight) var(--h2-size)/var(--h2-lh) var(--h2-font); }
+h3 { font: var(--h3-weight) var(--h3-size)/var(--h3-lh) var(--h3-font); }
+h4 { font: var(--h4-weight) var(--h4-size)/var(--h4-lh) var(--h4-font); letter-spacing: -0.01em; }
+p  { margin: 0; }
+.lead { font: var(--lead-weight) var(--lead-size)/var(--lead-lh) var(--lead-font); }
+.caption { font: var(--caption-weight) var(--caption-size)/var(--caption-lh) var(--caption-font, var(--font-sans)); color: var(--text-secondary); }
+code, pre, .mono { font-family: var(--font-mono); }
+
+/* Mobile overrides (Figma: "Main Text Styles Mobile") */
+@media (max-width: 640px) {
+  :root {
+    --h1-size: 40px; --h1-lh: 42px;
+    --h2-size: 32px; --h2-lh: 36px;
+    --h3-size: 28px; --h3-lh: 32px;
+    --h4-size: 24px; --h4-lh: 28px;
+    --lead-size: 18px; --lead-lh: 22px;
+  }
+}

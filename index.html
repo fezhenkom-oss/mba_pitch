@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>TripleTen Sales Pitch</title>
+  <link rel="stylesheet" href="colors_and_type.css">
+  <link rel="stylesheet" href="deck.css">
+  <style>
+    /* Small overrides */
+    .controls-toggle {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1001;
+      background: var(--fnd-black-90);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 48px;
+      height: 48px;
+      cursor: pointer;
+      box-shadow: var(--shadow-l);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    body.dark .controls-toggle { background: white; color: var(--fnd-black-90); }
+    #tweaks-panel { bottom: 84px; }
+  </style>
+</head>
+<body>
+  <deck-stage width="1920" height="1080" id="stage">
+    <!-- Slide 1: Welcome -->
+    <section class="slide bg-beige welcome" data-label="Welcome">
+      <div class="slide-pad center" style="flex: 1;">
+        <div class="kicker" data-i18n="s1_kicker">Consulta TripleTen</div>
+        <h1 data-i18n="s1_title">Vamos encontrar o MBA certo para você.</h1>
+        <p class="lead" data-i18n="s1_sub">Uma conversa de 45 minutos. Sem pitch genérico.</p>
+        <div class="hint" data-i18n="s1_hint">Comece pelo seu nome →</div>
+      </div>
+      <div class="art">
+        <div class="art-inner">TripleTen</div>
+        <div class="art-sub">MBA Hub</div>
+      </div>
+    </section>
+
+    <!-- Slide 2: Authority -->
+    <section class="slide bg-white authority" data-label="Authority">
+      <div class="slide-pad center">
+        <div class="topbar">
+          <div class="crumb" data-i18n="s2_kicker">Quem é a TripleTen</div>
+        </div>
+        <h2 data-i18n="s2_title">Somos o braço educacional da Nebius — listada na Nasdaq.</h2>
+        <div class="authority-grid">
+          <div class="stat-card">
+            <div class="big" data-i18n="s2_b1">5.000+</div>
+            <div class="lbl" data-i18n="s2_b1l">alunos formados</div>
+          </div>
+          <div class="stat-card">
+            <div class="big" data-i18n="s2_b2">10+</div>
+            <div class="lbl" data-i18n="s2_b2l">países</div>
+          </div>
+          <div class="stat-card">
+            <div class="big" data-i18n="s2_b3">4.8/5</div>
+            <div class="lbl" data-i18n="s2_b3l">avaliação dos alunos</div>
+          </div>
+          <div class="stat-card accent">
+            <div class="big" data-i18n="s2_b4">MEC 5</div>
+            <div class="lbl" data-i18n="s2_b4l">diploma Faculdade Sirius</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3: Portfolio -->
+    <section class="slide bg-beige portfolio" data-label="Portfolio">
+      <div class="slide-pad center">
+        <div class="topbar">
+          <div class="crumb" data-i18n="s3_kicker">O portfólio</div>
+        </div>
+        <h2 data-i18n="s3_title">Três MBAs. Uma promessa: você entra no mercado com prova.</h2>
+        <div class="portfolio-grid">
+          <div class="mba-card applied">
+            <div><span class="tag red" data-i18n="s3_applied_tag">Sem código</span></div>
+            <h3 data-i18n="s3_applied_name">MBA Applied AI</h3>
+            <div class="tagline" data-i18n="s3_applied_who">Para usar IA no cargo que você já tem — sem código.</div>
+            <div class="stats">
+              <div class="stat"><div class="n">10</div><div class="l">meses</div></div>
+              <div class="stat"><div class="n">11</div><div class="l">projetos</div></div>
+            </div>
+          </div>
+          <div class="mba-card da">
+            <div><span class="tag green" data-i18n="s3_da_tag">Carreira em dados</span></div>
+            <h3 data-i18n="s3_da_name">MBA DA & AI</h3>
+            <div class="tagline" data-i18n="s3_da_who">Para fazer o negócio rodar melhor com dados e automação.</div>
+            <div class="stats">
+              <div class="stat"><div class="n">9</div><div class="l">meses</div></div>
+              <div class="stat"><div class="n">18</div><div class="l">projetos</div></div>
+            </div>
+          </div>
+          <div class="mba-card ds">
+            <div><span class="tag blue" data-i18n="s3_ds_tag">Mais técnico</span></div>
+            <h3 data-i18n="s3_ds_name">MBA DS & AI</h3>
+            <div class="tagline" data-i18n="s3_ds_who">Para construir modelos de machine learning de verdade.</div>
+            <div class="stats">
+              <div class="stat"><div class="n">10</div><div class="l">meses</div></div>
+              <div class="stat"><div class="n">19</div><div class="l">projetos</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4: Discovery Intro -->
+    <section class="slide bg-dark discovery-intro" data-label="Discovery">
+      <div class="kicker" data-i18n="s4_kicker">Próximos 10 minutos</div>
+      <h1 data-i18n="s4_title">Antes de te apresentar qualquer coisa, quero te conhecer.</h1>
+      <p class="lead" data-i18n="s4_sub">5 perguntas. A partir delas, a gente desenha o caminho certo — juntos.</p>
+      <button class="btn accent" onclick="document.getElementById('stage').next()" data-i18n="s4_cta">Começar descoberta →</button>
+    </section>
+
+    <!-- Slides 5-9: Discovery Questions (injected via JS) -->
+    
+    <!-- Slide 10: Match Reveal (injected via JS) -->
+    
+    <!-- Dynamic Results section (injected via JS) -->
+  </deck-stage>
+
+  <!-- Toggle button for tweaks panel -->
+  <button class="controls-toggle" onclick="document.getElementById('tweaks-panel').classList.toggle('show')">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+  </button>
+
+  <!-- Tweaks Panel -->
+  <div id="tweaks-panel">
+    <h4 data-i18n="tweaksTitle">Controles</h4>
+    <div class="tw-row">
+      <label data-i18n="lang">Idioma</label>
+      <div class="seg" id="lang-seg">
+        <button class="on" data-val="pt">PT-BR</button>
+        <button data-val="en">EN-US</button>
+      </div>
+    </div>
+    <div class="tw-row">
+      <label data-i18n="theme">Tema</label>
+      <div class="seg" id="theme-seg">
+        <button class="on" data-val="light" data-i18n="themeLight">Claro</button>
+        <button data-val="dark" data-i18n="themeDark">Escuro</button>
+      </div>
+    </div>
+    <div class="tw-row">
+      <label data-i18n="override">Trocar MBA recomendado</label>
+      <div class="seg" id="override-seg">
+        <button data-val="applied">Applied</button>
+        <button data-val="da">DA&AI</button>
+        <button data-val="ds">DS&AI</button>
+      </div>
+    </div>
+    <button class="tw-btn" id="btn-reset-discovery" data-i18n="resetDiscovery">Reiniciar descoberta</button>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+  <script src="deck-stage.js"></script>
+</body>
+</html>
